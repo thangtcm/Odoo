@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM odoo:18.0
+FROM odoo:17.0
 
 USER root
 
