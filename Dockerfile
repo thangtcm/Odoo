@@ -1,15 +1,15 @@
 # syntax=docker/dockerfile:1
-FROM odoo:latest
+FROM odoo:18.0
 
 USER root
 
 # Cài đặt thư viện hệ thống với retry và fix lỗi repository
-RUN apt-get update --fix-missing && apt-get install -y \
-    libpq-dev \
-    python3-dev \
+RUN echo "deb http://deb.debian.org/debian bullseye main contrib non-free" > /etc/apt/sources.list && \
+    echo "deb http://deb.debian.org/debian-security bullseye/updates main contrib non-free" >> /etc/apt/sources.list && \
+    apt-get update && apt-get install -y \
     libxml2-dev \
     libxslt1-dev \
-    && rm -rf /var/lib/apt/lists/*
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # Copy và cài đặt thư viện Python từ requirements.txt
 COPY ./requirements.txt /tmp/requirements.txt
