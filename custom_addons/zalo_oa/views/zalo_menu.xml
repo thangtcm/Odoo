@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_zalo_root" name="Zalo OA" sequence="10" web_icon="zalo_integration,static/description/icon.png">
+        <menuitem id="menu_zalo_config" name="Configuration" action="zalo_config_action" sequence="10"/>
+        <menuitem id="menu_zalo_messages" name="Messages" action="zalo_message_action" sequence="20"/>
+    </menuitem>
+</odoo>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="zalo_config_form_view" model="ir.ui.view">
+        <field name="name">zalo.config.form</field>
+        <field name="model">zalo.config</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_connect_zalo" string="Connect to Zalo OA" type="object" class="btn-primary oe_highlight" invisible="access_token"/>
+                    <button string="Disconnect" type="object" name="action_disconnect" class="btn-danger" invisible="not access_token"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,connected" invisible="1"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Zalo OA Configuration</h1>
+                    </div>
+                    <group>
+                        <group string="Credentials">
+                            <field name="app_id" placeholder="Enter your Zalo App ID"/>
+                            <field name="secret_key" placeholder="Enter your Secret Key" password="True"/>
+                            <field name="callback_url" placeholder="e.g., https://your-domain/zalo/callback"/>
+                        </group>
+                        <group string="Token Information" invisible="not access_token">
+                            <field name="access_token" password="True" readonly="1"/>
+                            <field name="refresh_token" password="True" readonly="1"/>
+                            <field name="token_expiry" readonly="1" widget="date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Instructions">
+                            <p class="oe_grey">
+                                To connect your Zalo OA:
+                                <ol>
+                                    <li>Enter your App ID, Secret Key, and Callback URL.</li>
+                                    <li>Click "Connect to Zalo OA" and authorize the app.</li>
+                                    <li>Token information will be filled automatically after successful connection.</li>
+                                </ol>
+                            </p>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="zalo_config_action" model="ir.actions.act_window">
+        <field name="name">Zalo OA Configuration</field>
+        <field name="res_model">zalo.config</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+    </record>
+</odoo>

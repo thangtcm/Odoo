@@ -1,0 +1,21 @@
+<odoo>
+    <record id="zalo_message_tree_view" model="ir.ui.view">
+        <field name="name">zalo.message.tree</field>
+        <field name="model">zalo.message</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="user_id"/>
+                <field name="phone"/>
+                <field name="message"/>
+                <field name="timestamp"/>
+                <field name="partner_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="zalo_message_action" model="ir.actions.act_window">
+        <field name="name">Zalo Messages</field>
+        <field name="res_model">zalo.message</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

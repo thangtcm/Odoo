@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="rental_lease_pdf_report_action" model="ir.actions.act_window">
+        <field name="name">Rental/Lease Report</field>
+        <field name="res_model">rental.lease.pdf.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="property_menu_root"
+              name="Property"
+              sequence="1"/>
+    <menuitem id="rental_lease_menu_action"
+              name="Rental/Lease Management"
+              parent="property_menu_root"
+              sequence="1"
+              action="rental_lease_action"/>
+    <menuitem id="property_configuration_menu_action"
+              name="Configuration"
+              parent="property_menu_root"
+              sequence="2"/>
+    <menuitem id="property_report_menu_action"
+              name="Report"
+              parent="property_menu_root"
+              sequence="3"
+              action="rental_lease_pdf_report_action"/>
+    <menuitem id="property_menu_action"
+              name="Property"
+              parent="property_configuration_menu_action"
+              sequence="1"
+              action="property_action"/>
+    <menuitem id="property_facilities_menu_action"
+              name="Property Facilities"
+              parent="property_configuration_menu_action"
+              sequence="2"
+              action="property_facilities_action"/>
+</odoo>

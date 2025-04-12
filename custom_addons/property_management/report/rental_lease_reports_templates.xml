@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="report_rental_lease_report_details">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <div class="oe_structure">
+                        <h2 style="text-align: center;">Rental/Lease Report</h2>
+                        <br></br>
+                        <table class="table table-condensed">
+                            <thead>
+                                <tr>
+                                    <th style="text-align: center;"><h5 style="font-weight: bold;">Sequence</h5></th>
+                                    <th style="text-align: center;"><h5 style="font-weight: bold;">Tenant</h5></th>
+                                    <th style="text-align: center;"><h5 style="font-weight: bold;">Total Amount</h5></th>
+                                    <th style="text-align: center;"><h5 style="font-weight: bold;">Type</h5></th>
+                                    <th style="text-align: center;"><h5 style="font-weight: bold;">state</h5></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-if="data.get('report')">
+                                    <t t-foreach="data.get('report')" t-as="row">
+                                        <tr class="text-center">
+                                            <td><t t-esc="row.get('name')"/></td>
+                                            <td><t t-esc="row.get('partner')"/></td>
+                                            <td><t t-esc="row.get('total_amount')"/></td>
+                                            <td><t t-esc="row.get('property_type')"/></td>
+                                            <td><t t-esc="row.get('state')"/></td>
+                                        </tr>
+                                    </t>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

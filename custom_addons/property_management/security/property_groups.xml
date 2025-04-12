@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo noupdate="1">
+    <record id="module_category_property_property" model="ir.module.category">
+        <field name="name">Property</field>
+        <field name="sequence">1</field>
+    </record>
+    <record model="res.groups" id="property_management_group_user">
+        <field name="name">Property User</field>
+        <field name="category_id" ref="module_category_property_property"/>
+    </record>
+    <record model="res.groups" id="property_management_group_manager">
+        <field name="name">Property Manager</field>
+        <field name="category_id" ref="module_category_property_property"/>
+        <field name="implied_ids" eval="[Command.link(ref('property_management_group_user'))]"/>
+    </record>
+</odoo>
